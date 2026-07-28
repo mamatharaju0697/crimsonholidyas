@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hamburger Menu Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .pass { background: #90EE90; color: #000; }
+        .fail { background: #FFB6C6; color: #000; }
+        .info { background: #87CEEB; color: #000; }
+    </style>
+</head>
+<body>
+    <h1>Hamburger Menu Test</h1>
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById('results');
+
+        function test(name, condition) {
+            const div = document.createElement('div');
+            div.className = 'test-result ' + (condition ? 'pass' : 'fail');
+            div.textContent = (condition ? '✓' : '✗') + ' ' + name;
+            results.appendChild(div);
+        }
+
+        function info(message) {
+            const div = document.createElement('div');
+            div.className = 'test-result info';
+            div.textContent = 'ℹ ' + message;
+            results.appendChild(div);
+        }
+
+        // Test DOM elements
+        test('Menu Open Button exists', !!document.getElementById('menuOpen'));
+        test('Menu Overlay exists', !!document.getElementById('menuOverlay'));
+        test('Menu Close Button exists', !!document.getElementById('menuCloseBtn'));
+        test('Search Toggle exists', !!document.querySelector('.search-toggle'));
+        test('Search Dropdown exists', !!document.querySelector('.search-dropdown'));
+
+        // Test CSS
+        const menuOverlay = document.getElementById('menuOverlay');
+        if (menuOverlay) {
+            const style = window.getComputedStyle(menuOverlay);
+            info('Menu Overlay position: ' + style.position);
+            info('Menu Overlay z-index: ' + style.zIndex);
+        }
+
+        // Test jQuery
+        test('jQuery loaded', typeof $ === 'function');
+
+        // Check if scripts loaded
+        const scripts = Array.from(document.querySelectorAll('script'))
+            .map(s => s.src || s.textContent.substring(0, 50));
+        info('Scripts loaded: ' + scripts.length);
+    </script>
+</body>
+</html>

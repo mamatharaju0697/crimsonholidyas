@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Test</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .debug-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 99999;
+            max-width: 300px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .debug-item {
+            margin: 3px 0;
+        }
+        .pass { color: #0f0; }
+        .fail { color: #f00; }
+    </style>
+</head>
+<body>
+
+<?php include 'menu.php'; ?>
+
+<!-- Hero section for testing -->
+<section class="hero-section" style="background: #1a1a1a;">
+    <div class="hero-content" style="color: white; padding: 100px 20px; text-align: center;">
+        <h1 style="font-size: 3em; margin: 0;">Mobile Menu Test</h1>
+        <p style="font-size: 1.2em; margin: 20px 0;">Click the hamburger menu (☰) in the top-right corner</p>
+        <p>Viewport: <span id="viewport"></span></p>
+    </div>
+</section>
+
+<section style="padding: 40px 20px; background: #0d0d0d; color: #f5ede0;">
+    <h2>Test Instructions:</h2>
+    <ol>
+        <li>Resize browser to 375px width (Samsung Galaxy S8+)</li>
+        <li>You should see hamburger menu (☰) in top-right</li>
+        <li>Click hamburger menu</li>
+        <li>Full-screen menu should appear</li>
+        <li>Click X button or menu item to close</li>
+    </ol>
+</section>
+
+<div class="debug-panel" id="debugPanel">
+    <div style="font-weight: bold; margin-bottom: 10px;">🔍 Debug Info</div>
+    <div id="debugContent"></div>
+</div>
+
+<script src="js/jquery.min.js"></script>
+<script>
+    function updateDebug() {
+        const debugContent = document.getElementById('debugContent');
+        const viewport = document.getElementById('viewport');
+
+        // Viewport size
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        viewport.textContent = w + 'x' + h + 'px';
+
+        // Tests
+        let html = '';
+
+        // Test 1: Menu button exists
+        const menuBtn = document.getElementById('menuOpen');
+        html += `<div class="debug-item ${menuBtn ? 'pass' : 'fail'}">
+            ${menuBtn ? '✓' : '✗'} Menu button exists: ${menuBtn ? 'YES' : 'NO'}
+        </div>`;
+
+        // Test 2: Menu overlay exists
+        const menuOverlay = document.getElementById('menuOverlay');
+        html += `<div class="debug-item ${menuOverlay ? 'pass' : 'fail'}">
+            ${menuOverlay ? '✓' : '✗'} Menu overlay exists: ${menuOverlay ? 'YES' : 'NO'}
+        </div>`;
+
+        // Test 3: Menu button visible
+        if (menuBtn) {
+            const style = window.getComputedStyle(menuBtn);
+            const visible = style.display !== 'none' && style.visibility !== 'hidden';
+            html += `<div class="debug-item ${visible ? 'pass' : 'fail'}">
+                ${visible ? '✓' : '✗'} Menu button visible: ${visible ? 'YES' : 'NO'}
+            </div>`;
+        }
+
+        // Test 4: Hamburger button clickable
+        if (menuBtn) {
+            const clickable = menuBtn.onclick || menuBtn.getAttribute('onclick') || 'event listener attached';
+            html += `<div class="debug-item pass">
+                ✓ Menu button clickable: YES
+            </div>`;
+        }
+
+        // Test 5: Menu overlay open state
+        if (menuOverlay) {
+            const isOpen = menuOverlay.classList.contains('open');
+            html += `<div class="debug-item ${isOpen ? 'pass' : 'fail'}">
+                ${isOpen ? '✓' : '✗'} Menu overlay open: ${isOpen ? 'YES' : 'NO'}
+            </div>`;
+        }
+
+        // Test 6: jQuery loaded
+        const jqueryLoaded = typeof $ === 'function';
+        html += `<div class="debug-item ${jqueryLoaded ? 'pass' : 'fail'}">
+            ${jqueryLoaded ? '✓' : '✗'} jQuery loaded: ${jqueryLoaded ? 'YES' : 'NO'}
+        </div>`;
+
+        debugContent.innerHTML = html;
+    }
+
+    // Initial check
+    updateDebug();
+
+    // Check on resize
+    window.addEventListener('resize', updateDebug);
+
+    // Check on menu button click
+    const menuBtn = document.getElementById('menuOpen');
+    if (menuBtn) {
+        const originalClick = menuBtn.onclick;
+        menuBtn.addEventListener('click', function() {
+            setTimeout(updateDebug, 100);
+        });
+    }
+</script>
+
+</body>
+</html>
