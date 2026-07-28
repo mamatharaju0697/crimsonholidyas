@@ -29,7 +29,7 @@
     <div class="hero-content">
       <span class="hero-tag">Bespoke Luxury Travel since 2006</span>
       <h1 class="hero-title">
-        <span class="d-block">travel</span>
+        <span class="d-block">trave</span>
         <span class="d-block"><em>to feel</em></span>
       </h1>
       <p class="hero-sub">Journeys curated for those who seek more than a destination</p>
