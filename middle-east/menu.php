@@ -1,10 +1,10 @@
 <!-- ── NAVBAR ── -->
 <nav class="ch-navbar" id="chNavbar">
-    <a href="index.php" class="ch-brand">
+    <a href="../index.php" class="ch-brand">
         <img src="../images/logo.gif" alt="Crimson Holidays">
     </a>
     <ul class="nav-links d-none d-lg-flex">
-        <li><a href="index.php">Home</a></li>
+        <li><a href="../index.php">Home</a></li>
         <li>
             <a href="#">About <i class="fas fa-chevron-down nav-chevron"></i></a>
             <ul class="nav-dropdown">
@@ -66,7 +66,7 @@
         <div class="overlay-brand">Crimson Holidays</div>
         <span class="overlay-tag">Crafting journeys that stay with you forever</span>
         <ul class="overlay-nav">
-            <li><a href="index.php">Home</a></li>
+            <li><a href="../index.php">Home</a></li>
             <li class="has-sub"><a href="#">About <i class="fas fa-chevron-down ov-chevron"></i></a>
                 <ul class="sub-menu">
                     <li><a href="#">Founders</a></li>

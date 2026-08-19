@@ -2976,6 +2976,15 @@ body:has(.pkg-info-block) .dest-hero::after {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   font-family: "Montserrat", sans-serif;
 }
+.cc-card-title {
+  margin: 0;
+  color: #1a1a2e;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px 14px;
+}
 .cc-section {
   padding: 12px 14px;
   text-align: center;
