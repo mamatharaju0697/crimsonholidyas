@@ -18,43 +18,88 @@
   <!-- ── PAGE BODY ── -->
   <div style="padding: 0 0 60px;">
     <div class="container">
-
-      <div class="results-header fade-up">
-        <div class="results-sort-row">
-          <div>
-            <div class="results-title">Africa Holiday Packages</div>
-            <div class="results-rating mt-2">
-              <div class="rating-box">
-                <span class="rating-score">4.8</span>
-                <div>
-                  <div class="rating-stars">★★★★★</div>
-                  <div class="rating-count">1,240 Reviews</div>
+      <div class="row g-4">
+        <!-- RIGHT: Contact Panel -->
+        <div class="col-12 col-lg-3" id="main-contact-panel">
+          <div class="contact-panel">
+            <div class="contact-card">
+              <h4 class="cc-card-title">For more information, please contact us on</h4>
+              <div class="cc-section">
+                <div class="cc-row">
+                  <i class="fas fa-phone-alt cc-icon"></i>
+                  <div class="cc-phone">
+                    <a href="tel:+919876543210">+91 9876 543 210</a>
+                  </div>
                 </div>
               </div>
-              <span class="results-count-text ms-3"><strong id="resultCount">1</strong> package found</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-4 pkg-grid" id="pkgGrid">
-
-        <div class="col-12 col-md-6 col-xl-4 pkg-item">
-          <div class="pkg-card">
-            <div class="pkg-img-wrap">
-              <img src="images/tours-img6.jpg" alt="Bold & Beautiful Botswana" loading="lazy">
-            </div>
-            <div class="pkg-card-body">
-              <div class="pkg-title" style="text-align: center;">Bold &amp; Beautiful Botswana</div>
-              <p style="text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0;">Maun &middot; Moremi Game Reserve &middot; Chobe National Park &middot; Victoria Falls</p>
-              <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;">
-              <div class="pkg-footer" style="display: flex; justify-content: center; align-items: center;">
-                <a href="botswana.php" class="view-details-btn">VIEW DETAILS</a>
+              <hr class="cc-divider">
+              <div class="cc-section">
+                <div class="cc-row">
+                  <i class="fas fa-envelope cc-icon"></i>
+                  <div class="cc-email">
+                    <a href="mailto:info@crimsonholidays.com">info@crimsonholidays.com</a>
+                  </div>
+                </div>
+              </div>
+              <hr class="cc-divider">
+              <div class="cc-section">
+                <h4>Follow Us</h4>
+                <div class="cc-social">
+                  <a href="#" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                  <a href="#" title="Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+                  <a href="#" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                  <a href="#" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+              </div>
+              <div class="cc-features">
+                <div class="cc-feature"><i class="fas fa-check-circle"></i>Expert Travel Consultants</div>
+                <div class="cc-feature"><i class="fas fa-check-circle"></i>Personalized Itineraries</div>
+                <div class="cc-feature"><i class="fas fa-check-circle"></i>Best Price Guarantee</div>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- LEFT: Package Grid -->
+        <div class="col-12 col-lg-9">
+          <div class="results-header fade-up">
+            <div class="results-sort-row">
+              <div>
+                <div class="results-title">Africa Holiday Packages</div>
+                <div class="results-rating mt-2">
+                  <div class="rating-box">
+                    <span class="rating-score">4.8</span>
+                    <div>
+                      <div class="rating-stars">★★★★★</div>
+                      <div class="rating-count">1,240 Reviews</div>
+                    </div>
+                  </div>
+                  <span class="results-count-text ms-3"><strong id="resultCount">1</strong> package found</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 pkg-grid" id="pkgGrid">
+
+            <div class="col-12 col-md-6 col-xl-4 pkg-item">
+              <div class="pkg-card">
+                <div class="pkg-img-wrap">
+                  <img src="images/tours-img6.jpg" alt="Bold & Beautiful Botswana" loading="lazy">
+                </div>
+                <div class="pkg-card-body">
+                  <div class="pkg-title" style="text-align: center;">Bold &amp; Beautiful Botswana</div>
+                  <p style="text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0;">Maun &middot; Moremi Game Reserve &middot; Chobe National Park &middot; Victoria Falls</p>
+                  <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;">
+                  <div class="pkg-footer" style="display: flex; justify-content: center; align-items: center;">
+                    <a href="botswana.php" class="view-details-btn">VIEW DETAILS</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
       </div>
     </div>
 
