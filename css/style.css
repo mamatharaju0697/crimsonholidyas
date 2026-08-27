@@ -3122,9 +3122,63 @@ body:has(.pkg-info-block) .dest-hero::after {
   cursor: pointer;
   transition: all 0.3s;
 }
-.itinerary-cta .cta-btn-primary:hover {
+.itinerary-cta .cta-btn-primary:hover:not(:disabled) {
   background: #e63d1f;
   transform: translateY(-2px);
+}
+.itinerary-cta .cta-btn-primary:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+}
+.itinerary-cta-title {
+  margin: 0;
+  color: #1a1a2e;
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.itinerary-cta-sub {
+  margin: -8px 0 0;
+  color: #4a5568;
+  font-size: 13px;
+}
+.itinerary-download-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  width: 100%;
+}
+.id-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  flex: 1 1 220px;
+  max-width: 280px;
+}
+.id-field input {
+  padding: 10px 14px;
+  border: 1px solid #d7dce3;
+  border-radius: 5px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+.id-field input:focus {
+  border-color: var(--crimson);
+}
+.id-field input.invalid {
+  border-color: #e63d1f;
+}
+.id-error {
+  font-size: 11px;
+  color: #e63d1f;
+  min-height: 14px;
+}
+.itinerary-cta-hint {
+  font-size: 11px;
+  color: #8a9bb0;
 }
 .cta-features-list {
   display: flex;
