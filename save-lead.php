@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared endpoint for the "Download Your Itinerary" lead-capture form.
+ * Shared endpoint for the "Download Itinerary" lead-capture form.
  * Called from package-details.php and every region/austria.php page.
  *
  * Stores each lead in leads/leads.csv (always works, no setup needed) and,

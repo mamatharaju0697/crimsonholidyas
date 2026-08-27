@@ -352,7 +352,7 @@
                 </div>
 
                 <div class="itinerary-cta">
-                  <h3 class="itinerary-cta-title">Download Your Itinerary</h3>
+                  <h3 class="itinerary-cta-title">Download Itinerary</h3>
                   <p class="itinerary-cta-sub">Enter your email and contact number to download this itinerary.</p>
                   <div class="itinerary-download-fields">
                     <div class="id-field">
