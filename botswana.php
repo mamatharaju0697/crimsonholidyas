@@ -72,7 +72,7 @@
         <div class="col-12 col-lg-3" id="main-contact-panel">
           <div class="contact-panel">
             <div class="contact-card">
-              <h4>For more information, please contact us on</h4>
+              <h4 class="cc-card-title">For more information, please contact us on</h4>
               <div class="cc-section">
                 <div class="cc-row">
                   <i class="fas fa-phone-alt cc-icon"></i>
