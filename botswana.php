@@ -351,6 +351,25 @@
                   </div>
                 </div>
 
+                <div class="itinerary-cta">
+                  <h3 class="itinerary-cta-title">Download Your Itinerary</h3>
+                  <p class="itinerary-cta-sub">Enter your email and contact number to download this itinerary.</p>
+                  <div class="itinerary-download-fields">
+                    <div class="id-field">
+                      <input type="email" id="itinEmail" placeholder="Email address" autocomplete="email">
+                      <span class="id-error" id="itinEmailError"></span>
+                    </div>
+                    <div class="id-field">
+                      <input type="tel" id="itinPhone" placeholder="Contact number" autocomplete="tel">
+                      <span class="id-error" id="itinPhoneError"></span>
+                    </div>
+                  </div>
+                  <button type="button" class="cta-btn-primary" id="downloadItineraryBtn" disabled>
+                    <i class="fas fa-download"></i> Download Itinerary
+                  </button>
+                  <span class="itinerary-cta-hint" id="itinHint">Enter a valid email and contact number to enable download</span>
+                </div>
+
               </div>
             </div>
           </div>
@@ -494,6 +513,7 @@
 
   <!-- ── LOCAL SCRIPTS ── -->
   <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
     /* Mobile layout reordering */
     const mobileOrderStyle = document.createElement('style');
@@ -622,6 +642,191 @@
       const active = document.querySelector(`.day-sidebar-item[data-day="${n}"]`);
       if (active) active.classList.add('active');
     }
+
+    /* DOWNLOAD ITINERARY */
+    (function () {
+      const emailInput = document.getElementById('itinEmail');
+      const phoneInput = document.getElementById('itinPhone');
+      const emailError = document.getElementById('itinEmailError');
+      const phoneError = document.getElementById('itinPhoneError');
+      const downloadBtn = document.getElementById('downloadItineraryBtn');
+      const hint = document.getElementById('itinHint');
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+      }
+
+      function isValidPhone(value) {
+        const digits = value.replace(/\D/g, '');
+        const local = (digits.length === 12 && digits.startsWith('91')) ? digits.slice(2) : digits;
+        return /^[6-9]\d{9}$/.test(local);
+      }
+
+      function validateField(input, errorEl, message, isValid) {
+        const value = input.value.trim();
+        if (!value) {
+          errorEl.textContent = '';
+          input.classList.remove('invalid');
+          return false;
+        }
+        if (!isValid(value)) {
+          errorEl.textContent = message;
+          input.classList.add('invalid');
+          return false;
+        }
+        errorEl.textContent = '';
+        input.classList.remove('invalid');
+        return true;
+      }
+
+      function validateForm() {
+        const emailOk = validateField(emailInput, emailError, 'Please enter a valid email address.', isValidEmail);
+        const phoneOk = validateField(phoneInput, phoneError, 'Please enter a valid 10-digit contact number.', isValidPhone);
+        const valid = emailOk && phoneOk;
+        downloadBtn.disabled = !valid;
+        hint.style.display = valid ? 'none' : '';
+        return valid;
+      }
+
+      function markMissingOnBlur(input, errorEl, fieldName) {
+        input.addEventListener('blur', () => {
+          if (!input.value.trim()) {
+            errorEl.textContent = fieldName + ' is required.';
+            input.classList.add('invalid');
+          }
+        });
+      }
+
+      emailInput.addEventListener('input', validateForm);
+      phoneInput.addEventListener('input', validateForm);
+      markMissingOnBlur(emailInput, emailError, 'Email address');
+      markMissingOnBlur(phoneInput, phoneError, 'Contact number');
+
+      function collectItineraryDays() {
+        return Array.from(document.querySelectorAll('.day-card')).map(card => ({
+          pill: card.querySelector('.day-pill')?.textContent.trim() || '',
+          title: card.querySelector('.day-card-title')?.textContent.trim() || '',
+          body: card.querySelector('.day-body-text')?.textContent.trim() || '',
+          highlights: Array.from(card.querySelectorAll('.day-highlights li')).map(li => li.textContent.trim()),
+          hotel: card.querySelector('.day-hotel-chip')?.textContent.trim() || ''
+        }));
+      }
+
+      function generateItineraryPdf(email, phone) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const margin = 40;
+        let y = 56;
+
+        function ensureSpace(lineHeight) {
+          if (y + lineHeight > pageHeight - margin) {
+            doc.addPage();
+            y = 56;
+          }
+        }
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(18);
+        doc.setTextColor(178, 34, 34);
+        doc.text('Crimson Holidays', margin, y);
+        y += 22;
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13);
+        doc.setTextColor(26, 26, 46);
+        const tourTitle = document.querySelector('.dest-hero h1')?.textContent.trim() || 'Your Itinerary';
+        doc.text(tourTitle, margin, y);
+        y += 18;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(90, 90, 100);
+        doc.text('Prepared for: ' + email + '  |  ' + phone, margin, y);
+        y += 24;
+
+        collectItineraryDays().forEach(day => {
+          ensureSpace(30);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.setTextColor(178, 34, 34);
+          doc.text((day.pill ? day.pill + ': ' : '') + day.title, margin, y);
+          y += 16;
+
+          if (day.body) {
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(40, 40, 40);
+            const bodyLines = doc.splitTextToSize(day.body, pageWidth - margin * 2);
+            bodyLines.forEach(line => {
+              ensureSpace(13);
+              doc.text(line, margin, y);
+              y += 13;
+            });
+            y += 4;
+          }
+
+          day.highlights.forEach(h => {
+            const lines = doc.splitTextToSize('- ' + h, pageWidth - margin * 2 - 10);
+            lines.forEach(line => {
+              ensureSpace(12);
+              doc.text(line, margin + 10, y);
+              y += 12;
+            });
+          });
+
+          if (day.hotel) {
+            ensureSpace(16);
+            y += 4;
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(10);
+            doc.setTextColor(90, 90, 100);
+            doc.text(day.hotel, margin, y);
+            y += 10;
+          }
+          y += 16;
+        });
+
+        doc.save('Crimson-Holidays-Itinerary.pdf');
+      }
+
+      const LEAD_SAVE_URL = 'save-lead.php';
+
+      downloadBtn.addEventListener('click', () => {
+        if (!validateForm()) return;
+        const email = emailInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const originalLabel = downloadBtn.innerHTML;
+
+        downloadBtn.disabled = true;
+        downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        hint.style.display = 'none';
+
+        fetch(LEAD_SAVE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ email, phone, page: document.title })
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success) {
+              generateItineraryPdf(email, phone);
+            } else {
+              hint.textContent = data.message || 'Could not save your details. Please try again.';
+              hint.style.display = '';
+            }
+          })
+          .catch(() => {
+            hint.textContent = 'Network error. Please try again.';
+            hint.style.display = '';
+          })
+          .finally(() => {
+            downloadBtn.disabled = false;
+            downloadBtn.innerHTML = originalLabel;
+          });
+      });
+    })();
 
     /* NAVBAR & INSPIRE */
     window.addEventListener('scroll', () => {
